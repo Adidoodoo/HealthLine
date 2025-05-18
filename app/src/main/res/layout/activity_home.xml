@@ -16,8 +16,8 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:background="#FFFFFF"
-        app:itemIconTint="#2E7D32"
-        app:itemTextColor="#2E7D32"
+        app:itemIconTint="#5973DE"
+        app:itemTextColor="#5973DE"
         app:menu="@menu/bottom_nav_menu"
         app:labelVisibilityMode="labeled"/>
 </RelativeLayout>

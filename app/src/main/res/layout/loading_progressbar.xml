@@ -19,7 +19,7 @@
         <ProgressBar
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:indeterminateTint="#2E7D32"/>
+            android:indeterminateTint="#5973DE"/>
 
         <TextView
             android:layout_width="wrap_content"
@@ -27,6 +27,6 @@
             android:layout_marginTop="16dp"
             android:text="Please wait..."
             android:textSize="16sp"
-            android:textColor="#2E7D32"/>
+            android:textColor="#5973DE"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

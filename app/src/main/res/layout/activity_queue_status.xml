@@ -39,7 +39,7 @@
                         android:text="Hospital:"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#2E7D32"/>
+                        android:textColor="#5973DE"/>
 
                     <TextView
                         android:id="@+id/textHospital"
@@ -65,7 +65,7 @@
                         android:text="Department:"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#2E7D32"/>
+                        android:textColor="#5973DE"/>
 
                     <TextView
                         android:id="@+id/textDepartment"
@@ -90,7 +90,7 @@
                         android:text="Doctor:"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#2E7D32"/>
+                        android:textColor="#5973DE"/>
 
                     <TextView
                         android:id="@+id/textDoctor"
@@ -125,7 +125,7 @@
                     android:layout_height="wrap_content"
                     android:text="Your Queue Number"
                     android:textSize="18sp"
-                    android:textColor="#2E7D32"
+                    android:textColor="#5973DE"
                     android:layout_marginBottom="8dp"/>
 
                 <TextView
@@ -135,7 +135,7 @@
                     android:text="0"
                     android:textSize="56sp"
                     android:textStyle="bold"
-                    android:textColor="#2E7D32"/>
+                    android:textColor="#5973DE"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -159,7 +159,7 @@
                     android:layout_height="wrap_content"
                     android:text="Currently Serving"
                     android:textSize="18sp"
-                    android:textColor="#2E7D32"
+                    android:textColor="#5973DE"
                     android:layout_marginBottom="8dp"/>
 
                 <TextView
@@ -179,7 +179,7 @@
             android:layout_height="52dp"
             android:text="On The Way"
             android:textSize="18sp"
-            android:backgroundTint="#2E7D32"
+            android:backgroundTint="#5973DE"
             android:textColor="#FFFFFF"
             android:layout_marginBottom="16dp"
             android:stateListAnimator="@null"/>

@@ -6,4 +6,11 @@
     <string name="error_password_mismatch">Passwords do not match</string>
     <string name="error_invalid_password">Password must be at least 8 characters long</string>
     <string name="error_password_length">Password must be at least 6 characters long</string>
+
+    <string name="user_profile"><u>User Profile</u></string>
+    <string name="notice"><u>Notice</u></string>
+    <string name="company"><u>HealthLine</u></string>
+    <string name="supported"><u>Supported Hospitals</u></string>
+    <string name="queue_up"><u>Queue Up</u></string>
+    <string name="register"><u>Register</u></string>
 </resources>

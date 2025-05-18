@@ -15,7 +15,7 @@
         android:text="HealthLine"
         android:textSize="48sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32"
+        android:textColor="#5973DE"
         android:layout_marginBottom="32dp"/>
 
     <ImageView
@@ -31,7 +31,7 @@
         android:layout_height="52dp"
         android:text="Login"
         android:textSize="18sp"
-        android:backgroundTint="#2E7D32"
+        android:backgroundTint="#5973DE"
         android:textColor="#FFFFFF"
         android:layout_marginBottom="16dp"/>
 
@@ -42,7 +42,6 @@
         android:text="Register"
         android:textSize="18sp"
         android:backgroundTint="#FFFFFF"
-        android:textColor="#2E7D32"
-        android:strokeColor="#2E7D32"
+        android:textColor="#5973DE"
         android:strokeWidth="1"/>
 </LinearLayout>

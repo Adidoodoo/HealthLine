@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
         android:text="Login"
-        android:textColor="#2E7D32"
+        android:textColor="#5973DE"
         android:textSize="32sp"
         android:textStyle="bold" />
 
@@ -27,7 +27,7 @@
         android:textSize="16sp"
         android:padding="16dp"
         android:textColor="#000000"
-        android:background="@drawable/edittext_bg_green"
+        android:background="@drawable/edittext_bg_blue"
         android:singleLine="true"
         android:imeOptions="actionNext"
         android:nextFocusForward="@+id/inputPassword"/>
@@ -41,7 +41,7 @@
         android:textSize="16sp"
         android:padding="16dp"
         android:textColor="#000000"
-        android:background="@drawable/edittext_bg_green"
+        android:background="@drawable/edittext_bg_blue"
         android:inputType="textPassword"
         android:singleLine="true"/>
 
@@ -50,7 +50,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#2E7D32"
+        android:backgroundTint="#5973DE"
         android:textColor="#FFFFFF"
         android:padding="16dp"
         android:text="Login"
@@ -63,6 +63,6 @@
         android:text="Don't have an account? Register"
         android:textSize="16sp"
         android:backgroundTint="@android:color/transparent"
-        android:textColor="#2E7D32"
+        android:textColor="#5973DE"
         android:textStyle="bold"/>
 </LinearLayout>

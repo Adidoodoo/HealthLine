@@ -28,7 +28,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 public class profileFragment extends Fragment {
 
     private TextView nameDisplay, emailDisplay, mobNumDisplay;
-    private Button logoutButton, deleteAccountButton;
+    private Button logoutButton, deleteAccountButton, aboutUsButton;
     private FirebaseFirestore db;
     private FirebaseAuth authen;
 
@@ -42,6 +42,7 @@ public class profileFragment extends Fragment {
         nameDisplay = view.findViewById(R.id.textFullName);
         emailDisplay = view.findViewById(R.id.textEmail);
         mobNumDisplay = view.findViewById(R.id.textMobileNumber);
+        aboutUsButton = view.findViewById(R.id.buttonAboutUs);
 
         db = FirebaseFirestore.getInstance();
         authen = FirebaseAuth.getInstance();
@@ -55,13 +56,9 @@ public class profileFragment extends Fragment {
             getActivity().finish();
         }
 
-        logoutButton.setOnClickListener(v -> {
-            logoutDialog();
-        });
-
-        deleteAccountButton.setOnClickListener(v -> {
-            deleteAccountDialog();
-        });
+        logoutButton.setOnClickListener(v -> {logoutDialog();});
+        deleteAccountButton.setOnClickListener(v -> {deleteAccountDialog();});
+        aboutUsButton.setOnClickListener(v -> {aboutUsDialog();});
 
         return view;
     }
@@ -83,7 +80,8 @@ public class profileFragment extends Fragment {
                             middleName = middleName != null ? " " + middleName : "";
 
 
-                            String fullName = lastName + ", " + firstName + middleName;
+                            //String fullName = lastName + ", " + firstName + middleName;
+                            String fullName = firstName + middleName + " " + lastName;
                             nameDisplay.setText(fullName);
                             emailDisplay.setText(email != null ? email : "Email not found");
                             mobNumDisplay.setText(mobile);
@@ -218,5 +216,16 @@ public class profileFragment extends Fragment {
         if (currentUser != null) {
             deleteAccount(currentUser);
         }
+    }
+
+    private void aboutUsDialog(){
+        Dialog dialog = new Dialog(requireContext());
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.about_us);
+        dialog.setCancelable(true);
+
+        Button close = dialog.findViewById(R.id.btnClose);
+        close.setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 }

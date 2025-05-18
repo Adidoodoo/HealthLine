@@ -19,14 +19,14 @@
             android:text="Queue Up"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="#2E7D32"
+            android:textColor="#3D60EB"
             android:layout_marginBottom="32dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Select Hospital"
-            android:textColor="#2E7D32"
+            android:textColor="#5973DE"
             android:textSize="16sp"
             android:layout_marginBottom="8dp"/>
 
@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Select Department"
-            android:textColor="#2E7D32"
+            android:textColor="#5973DE"
             android:textSize="16sp"
             android:layout_marginBottom="8dp"/>
 
@@ -59,7 +59,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Additional Information (Optional)"
-            android:textColor="#2E7D32"
+            android:textColor="#5973DE"
             android:textSize="16sp"
             android:layout_marginBottom="8dp"/>
 
@@ -67,7 +67,7 @@
             android:id="@+id/editTextPatientComments"
             android:layout_width="match_parent"
             android:layout_height="150dp"
-            android:background="@drawable/edittext_bg_green"
+            android:background="@drawable/edittext_bg_blue"
             android:padding="16dp"
             android:layout_marginBottom="24dp"
             android:hint="Describe your symptoms or reason for visit..."
@@ -82,7 +82,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:text="Get Queue Number"
-            android:backgroundTint="#2E7D32"
+            android:backgroundTint="#5973DE"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:layout_marginBottom="16dp"/>
@@ -93,9 +93,9 @@
             android:layout_height="52dp"
             android:text="Back to Home"
             android:textSize="18sp"
-            android:textColor="#2E7D32"
+            android:textColor="#5973DE"
             android:backgroundTint="#FFFFFF"
-            android:strokeColor="#2E7D32"
+            android:strokeColor="#5973DE"
             android:strokeWidth="1"/>
 
         <FrameLayout

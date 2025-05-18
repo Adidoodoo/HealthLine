@@ -20,7 +20,7 @@ public class queueStatusActivity extends AppCompatActivity {
 
     private TextView textHospital, textDepartment, textDoctor;
     private TextView textQueueNumber, textCurrentlyServing;
-    private Button buttonOnTheWay, removeQueue;
+    private Button buttonOnTheWay, buttonRemoveQueue;
     private FirebaseFirestore db;
     private FirebaseAuth authen;
     private String hospitalId, queueId, departmentName;
@@ -36,7 +36,7 @@ public class queueStatusActivity extends AppCompatActivity {
         textQueueNumber = findViewById(R.id.textQueueNumber);
         textCurrentlyServing = findViewById(R.id.textCurrentQueue);
         buttonOnTheWay = findViewById(R.id.buttonOnTheWay);
-        removeQueue = findViewById(R.id.removeQueue);
+        buttonRemoveQueue = findViewById(R.id.removeQueue);
 
         db = FirebaseFirestore.getInstance();
         authen = FirebaseAuth.getInstance();
@@ -51,10 +51,22 @@ public class queueStatusActivity extends AppCompatActivity {
             return;
         }
 
-        buttonOnTheWay.setOnClickListener(v -> updateStatus("on the way"));
-        removeQueue.setOnClickListener(v -> removeQueueDialogue());
+        buttonOnTheWay.setOnClickListener(v -> notice());
+        buttonRemoveQueue.setOnClickListener(v -> removeQueueDialogue());
 
         loadQueueData();
+    }
+
+    private void notice(){
+        Dialog notice = new Dialog(this);
+        notice.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        notice.setContentView(R.layout.otw_warning);
+        notice.setCancelable(true);
+
+        Button yes = notice.findViewById(R.id.btnUnderstand);
+        yes.setOnClickListener(v -> {notice.dismiss();});
+        updateStatus("On the way");
+        notice.show();
     }
 
     private void loadQueueData() {
@@ -174,7 +186,6 @@ public class queueStatusActivity extends AppCompatActivity {
             Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show();
             return;
         }
-
         DocumentReference hospitalQueueRef = db.collection("hospitalQueues")
                 .document(hospitalId)
                 .collection("departments")
@@ -195,6 +206,7 @@ public class queueStatusActivity extends AppCompatActivity {
                                         .collection("departments")
                                         .document(departmentName);
                                 transaction.update(deptRef, "currentQueue", FieldValue.increment(-1));
+                                transaction.update(deptRef, "queuesCancelled", FieldValue.increment(1));
                             }
 
                             transaction.delete(hospitalQueueRef);

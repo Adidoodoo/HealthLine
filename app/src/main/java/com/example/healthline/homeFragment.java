@@ -17,6 +17,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 public class homeFragment extends Fragment {
+    private Button buttonQueueUp, buttonQueueStatus, buttonHospitalStatus;
     private FirebaseAuth authen;
     private FirebaseFirestore db;
 
@@ -31,10 +32,18 @@ public class homeFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
-        Button buttonQueueUp = view.findViewById(R.id.buttonQueueUp);
-        Button buttonQueueStatus = view.findViewById(R.id.buttonQueueStatus);
+        buttonQueueUp = view.findViewById(R.id.buttonQueueUp);
+        buttonQueueStatus = view.findViewById(R.id.buttonQueueStatus);
+        buttonHospitalStatus = view.findViewById(R.id.buttonHospitalStatus);
 
-        buttonQueueUp.setOnClickListener(v -> startActivity(new Intent(getActivity(), queueUpActivity.class)));
+        buttonQueueUp.setOnClickListener(v -> {
+            if (authen.getCurrentUser() != null) {
+                checkIfUserInQueue(authen.getCurrentUser().getUid());
+            } else {
+                Toast.makeText(getActivity(), "Please sign in first", Toast.LENGTH_SHORT).show();
+            }
+        });
+        buttonHospitalStatus.setOnClickListener(v -> startActivity(new Intent(getActivity(), hospitalStatusActivity.class)));
 
         buttonQueueStatus.setOnClickListener(v -> {
             if (authen.getCurrentUser() != null) {
@@ -45,6 +54,24 @@ public class homeFragment extends Fragment {
         });
 
         return view;
+    }
+
+
+    private void checkIfUserInQueue(String userId){
+        db.collection("userInformation").document(userId)
+                .get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && task.getResult() != null) {
+                        DocumentSnapshot doc = task.getResult();
+                        if (doc.exists() && doc.contains("activeQueueId") && doc.contains("activeHospitalId")) {
+                            Toast.makeText(getActivity(), "You are already in a queue", Toast.LENGTH_SHORT).show();
+                        } else {
+                            startActivity(new Intent(getActivity(), queueUpActivity.class));
+                        }
+                    } else {
+                        Toast.makeText(getActivity(), "Error checking queue", Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 
     private void checkUserQueue(String userId) {

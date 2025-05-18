@@ -117,7 +117,7 @@ public class queueUpActivity extends AppCompatActivity {
                                         Toast.makeText(this,
                                                 "You already have queue #" + existingQueue.getLong("queueNumber"),
                                                 Toast.LENGTH_LONG).show();
-                                        redirectToQueueStatus();
+                                        finish();
                                     } else {
                                         createNewQueue(userDoc, userId, hospitalName, departmentName, comments);
                                     }
@@ -156,21 +156,35 @@ public class queueUpActivity extends AppCompatActivity {
                                 }
 
                                 DocumentSnapshot deptDoc = deptQuery.getDocuments().get(0);
+                                Boolean isOpen = deptDoc.getBoolean("isOpen");
+                                if(isOpen != null && !isOpen){
+                                    showLoading(false);
+                                    Toast.makeText(this, "This department is currently closed, try again later", Toast.LENGTH_LONG).show();
+                                    return;
+                                }
+
                                 processQueueCreation(deptDoc, hospitalId, userId, fullName, hospitalName, departmentName, comments);
                             });
+
+
+
+
                 });
     }
 
     private void processQueueCreation(DocumentSnapshot deptDoc, String hospitalId, String userId, String fullName, String hospitalName, String departmentName, String comments) {
         String doctorName = deptDoc.getString("doctorName");
-        long currentQueue = deptDoc.getLong("currentQueue") != null ? deptDoc.getLong("currentQueue") : 20;
+        long currentQueue = deptDoc.getLong("currentQueue") != null ? deptDoc.getLong("currentQueue") : 1;
+        long onlineQueue = deptDoc.getLong("queueLimit") != null ? deptDoc.getLong("queueLimit") : 10;
+        long queueCount = deptDoc.getLong("queueCount") != null ? deptDoc.getLong("queueCount") : + 0;
+        long patientQueueNum = currentQueue;
 
         Map<String, Object> queueData = new HashMap<>();
         queueData.put("patientName", fullName);
         queueData.put("hospitalName", hospitalName);
         queueData.put("departmentName", departmentName);
         queueData.put("doctorName", doctorName);
-        queueData.put("queueNumber", currentQueue + 20);
+        queueData.put("queueNumber", currentQueue + onlineQueue);
         queueData.put("status", "waiting");
         queueData.put("timestamp", FieldValue.serverTimestamp());
         queueData.put("userId", userId);
@@ -178,6 +192,7 @@ public class queueUpActivity extends AppCompatActivity {
 
         db.runTransaction(transaction -> {
             transaction.update(deptDoc.getReference(), "currentQueue", currentQueue + 1);
+            transaction.update(deptDoc.getReference(), "queueCount", queueCount + 1);
 
             DocumentReference queueRef = db.collection("hospitalQueues").document(hospitalId)
                             .collection("departments").document(departmentName)
@@ -193,6 +208,7 @@ public class queueUpActivity extends AppCompatActivity {
             updateData.put("activeHospitalId", hospitalId);
             updateData.put("activeDepartmentName", departmentName);
             updateData.put("activeGlobalQueueId", globalQueueRef.getId());
+            updateData.put("currentQueueNumber", patientQueueNum);
             transaction.update(db.collection("userInformation").document(userId), updateData);
 
             return currentQueue + 1;

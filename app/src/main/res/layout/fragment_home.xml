@@ -6,12 +6,28 @@
     android:background="#FFFFFF"
     android:padding="24dp">
 
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_marginBottom="40dp"
+        android:src="@drawable/logo" />
+
+    <Button
+        android:id="@+id/buttonHospitalStatus"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Hospital Status"
+        android:backgroundTint="#5973DE"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="16dp"/>
+
     <Button
         android:id="@+id/buttonQueueUp"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:text="Queue Up"
-        android:backgroundTint="#2E7D32"
+        android:backgroundTint="#5973DE"
         android:textColor="#FFFFFF"
         android:layout_marginBottom="16dp"/>
 
@@ -20,8 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:text="Queue Status"
-        android:backgroundTint="#FFFFFF"
-        android:textColor="#2E7D32"
-        android:strokeColor="#2E7D32"
-        android:strokeWidth="1"/>
+        android:backgroundTint="#5973DE"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="16dp"/>
 </LinearLayout>

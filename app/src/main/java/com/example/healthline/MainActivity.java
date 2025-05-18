@@ -26,15 +26,12 @@ public class MainActivity extends AppCompatActivity {
         if (currentUser != null) {
             startActivity(new Intent(MainActivity.this, homeActivity.class));
             finish();
-            /*
+
         }else{
             hospitalAlert();
         }
-
-             */
-        }
     }
-    /*
+
     protected void hospitalAlert(){
         Dialog notice = new Dialog(this);
         notice.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -47,7 +44,6 @@ public class MainActivity extends AppCompatActivity {
         notice.show();
     }
 
-     */
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

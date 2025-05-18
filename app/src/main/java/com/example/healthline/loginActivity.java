@@ -54,24 +54,39 @@ public class loginActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         FirebaseUser user = authen.getCurrentUser();
                         if (user != null) {
-                            db.collection("userInformation").document(user.getUid())
+                            db.collection("adminLoginInformation").document(user.getUid())
                                     .get()
-                                    .addOnCompleteListener(userTask -> {
-                                        if (userTask.isSuccessful() && userTask.getResult().exists()) {
-                                            db.collection("loginInformation").document(user.getUid())
-                                                    .get()
-                                                    .addOnCompleteListener(loginTask -> {
-                                                        if (loginTask.isSuccessful() && loginTask.getResult().exists()) {
-                                                            navigateToHome(email);
-                                                        }else {
-                                                            Toast.makeText(loginActivity.this, "Invalid credentials",Toast.LENGTH_SHORT).show();
-                                                        }
-                                                    });
+                                    .addOnCompleteListener(adminTask -> {
+                                        if (adminTask.isSuccessful() && adminTask.getResult().exists()) {
+                                            Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
+                                            authen.signOut();
+                                        } else {
+                                            checkRegularUserAccount(user);
                                         }
                                     });
                         }
                     } else {
                         checkEmailExists(email);
+                    }
+                });
+    }
+
+    private void checkRegularUserAccount(FirebaseUser user) {
+        db.collection("userInformation").document(user.getUid())
+                .get()
+                .addOnCompleteListener(userTask -> {
+                    if (userTask.isSuccessful() && userTask.getResult().exists()) {
+                        db.collection("loginInformation").document(user.getUid())
+                                .get()
+                                .addOnCompleteListener(loginTask -> {
+                                    if (loginTask.isSuccessful() && loginTask.getResult().exists()) {
+                                        navigateToHome(user.getEmail());
+                                    } else {
+                                        Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
+                                    }
+                                });
+                    } else {
+                        Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
                     }
                 });
     }
