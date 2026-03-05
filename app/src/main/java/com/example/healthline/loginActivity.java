@@ -1,7 +1,9 @@
 package com.example.healthline;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -18,6 +20,7 @@ public class loginActivity extends AppCompatActivity {
     private Button login, directRegister;
     private FirebaseAuth authen;
     private FirebaseFirestore db;
+    private Dialog progressDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +34,7 @@ public class loginActivity extends AppCompatActivity {
         inputPassword = findViewById(R.id.inputPassword);
         login = findViewById(R.id.buttonLogin);
         directRegister = findViewById(R.id.buttonRegisterRedirect);
+
 
         directRegister.setOnClickListener(view -> {
             startActivity(new Intent(loginActivity.this, registerActivity.class));
@@ -48,7 +52,10 @@ public class loginActivity extends AppCompatActivity {
         });
     }
 
+
+
     private void loginUser(String email, String password) {
+        showLoading(true);
         authen.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
@@ -58,6 +65,7 @@ public class loginActivity extends AppCompatActivity {
                                     .get()
                                     .addOnCompleteListener(adminTask -> {
                                         if (adminTask.isSuccessful() && adminTask.getResult().exists()) {
+                                            showLoading(false);
                                             Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
                                             authen.signOut();
                                         } else {
@@ -82,10 +90,12 @@ public class loginActivity extends AppCompatActivity {
                                     if (loginTask.isSuccessful() && loginTask.getResult().exists()) {
                                         navigateToHome(user.getEmail());
                                     } else {
+                                        showLoading(false);
                                         Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
                                     }
                                 });
                     } else {
+                        showLoading(false);
                         Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
                     }
                 });
@@ -97,17 +107,42 @@ public class loginActivity extends AppCompatActivity {
                 .whereEqualTo("email", email)
                 .get()
                 .addOnCompleteListener(task -> {
-                    if (task.isSuccessful() && !task.getResult().isEmpty()) {
-                        Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
+                    if (task.isSuccessful()) {
+                        if (task.getResult() != null && !task.getResult().isEmpty()) {
+                            showLoading(false);
+                            Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
+                        } else {
+                            showLoading(false);
+                            Toast.makeText(loginActivity.this, "Invalid credentials", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        showLoading(false);
+                        Toast.makeText(loginActivity.this, "Error checking email", Toast.LENGTH_SHORT).show();
                     }
                 });
     }
 
 
     private void navigateToHome(String email) {
+        showLoading(false);
         Intent intent = new Intent(loginActivity.this, homeActivity.class);
         intent.putExtra("email", email);
         startActivity(intent);
         finish();
+    }
+
+    private void showLoading(boolean show) {
+        if (show) {
+            progressDialog = new Dialog(this);
+            progressDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            progressDialog.setContentView(R.layout.loading_progressbar);
+            progressDialog.setCancelable(false);
+            progressDialog.show();
+        } else {
+            if (progressDialog != null && progressDialog.isShowing()) {
+                progressDialog.dismiss();
+                progressDialog = null;
+            }
+        }
     }
 }

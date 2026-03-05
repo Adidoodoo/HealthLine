@@ -27,7 +27,8 @@
             android:layout_height="wrap_content"
             android:text="Select Hospital"
             android:textColor="#5973DE"
-            android:textSize="16sp"
+            android:textSize="20sp"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
         <Spinner
@@ -43,7 +44,8 @@
             android:layout_height="wrap_content"
             android:text="Select Department"
             android:textColor="#5973DE"
-            android:textSize="16sp"
+            android:textSize="20sp"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
         <Spinner
@@ -60,7 +62,8 @@
             android:layout_height="wrap_content"
             android:text="Additional Information (Optional)"
             android:textColor="#5973DE"
-            android:textSize="16sp"
+            android:textSize="20sp"
+            android:textStyle="bold"
             android:layout_marginBottom="8dp"/>
 
         <EditText
@@ -86,17 +89,6 @@
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:layout_marginBottom="16dp"/>
-
-        <Button
-            android:id="@+id/buttonBack"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="Back to Home"
-            android:textSize="18sp"
-            android:textColor="#5973DE"
-            android:backgroundTint="#FFFFFF"
-            android:strokeColor="#5973DE"
-            android:strokeWidth="1"/>
 
         <FrameLayout
             android:id="@+id/progress_overlay"

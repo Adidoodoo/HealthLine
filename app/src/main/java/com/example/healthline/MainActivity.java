@@ -15,7 +15,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 public class MainActivity extends AppCompatActivity {
 
-    private Button loginButton, registerButton;
+    private Button loginButton, registerButton, aboutUsButton;
     private FirebaseFirestore db;
     private FirebaseAuth authen;
 
@@ -32,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    protected void hospitalAlert(){
+    private void hospitalAlert(){
         Dialog notice = new Dialog(this);
         notice.requestWindowFeature(Window.FEATURE_NO_TITLE);
         notice.setContentView(R.layout.available_hospitals_warning);
@@ -55,8 +55,9 @@ public class MainActivity extends AppCompatActivity {
 
         loginButton = findViewById(R.id.buttonLogin);
         registerButton = findViewById(R.id.buttonRegister);
+        aboutUsButton = findViewById(R.id.buttonAboutUs);
 
-        loginButton.setOnClickListener(view -> {
+        loginButton.setOnClickListener(v -> {
             db.collection("loginInformation")
                     .whereGreaterThanOrEqualTo("email", "a@gmail.com")
                     .whereGreaterThanOrEqualTo("email", "0@gmail.com")
@@ -77,8 +78,19 @@ public class MainActivity extends AppCompatActivity {
                     });
         });
 
-        registerButton.setOnClickListener(view -> {
-            startActivity(new Intent(MainActivity.this, registerActivity.class));
-        });
+        registerButton.setOnClickListener(v -> {startActivity(new Intent(MainActivity.this, registerActivity.class));});
+
+        aboutUsButton.setOnClickListener(v -> {aboutUsDialog();});
+    }
+
+    private void aboutUsDialog(){
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.about_us);
+        dialog.setCancelable(true);
+
+        Button close = dialog.findViewById(R.id.btnClose);
+        close.setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 }

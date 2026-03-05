@@ -17,10 +17,10 @@
         android:id="@+id/buttonHospitalStatus"
         android:layout_width="match_parent"
         android:layout_height="52dp"
+        android:layout_marginBottom="16dp"
         android:text="Hospital Status"
         android:backgroundTint="#5973DE"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="16dp"/>
+        android:textColor="#FFFFFF" />
 
     <Button
         android:id="@+id/buttonQueueUp"

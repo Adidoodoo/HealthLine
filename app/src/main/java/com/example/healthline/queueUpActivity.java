@@ -43,14 +43,14 @@ public class queueUpActivity extends AppCompatActivity {
         departmentSpinner = findViewById(R.id.spinnerDepartment);
         patientCommentsEditText = findViewById(R.id.editTextPatientComments);
         startQueue = findViewById(R.id.buttonGetQueue);
-        backToHome = findViewById(R.id.buttonBack);
+        //backToHome = findViewById(R.id.buttonBack);
         progressOverlay = findViewById(R.id.progress_overlay);
 
         db = FirebaseFirestore.getInstance();
         authen = FirebaseAuth.getInstance();
 
         startQueue.setOnClickListener(v -> startQueueProcess());
-        backToHome.setOnClickListener(v -> finish());
+        //backToHome.setOnClickListener(v -> finish());
 
         loadHospitals();
     }
@@ -177,14 +177,14 @@ public class queueUpActivity extends AppCompatActivity {
         long currentQueue = deptDoc.getLong("currentQueue") != null ? deptDoc.getLong("currentQueue") : 1;
         long onlineQueue = deptDoc.getLong("queueLimit") != null ? deptDoc.getLong("queueLimit") : 10;
         long queueCount = deptDoc.getLong("queueCount") != null ? deptDoc.getLong("queueCount") : + 0;
-        long patientQueueNum = currentQueue;
+        long patientQueueNum = currentQueue + onlineQueue;
 
         Map<String, Object> queueData = new HashMap<>();
         queueData.put("patientName", fullName);
         queueData.put("hospitalName", hospitalName);
         queueData.put("departmentName", departmentName);
         queueData.put("doctorName", doctorName);
-        queueData.put("queueNumber", currentQueue + onlineQueue);
+        queueData.put("queueNumber", patientQueueNum);
         queueData.put("status", "waiting");
         queueData.put("timestamp", FieldValue.serverTimestamp());
         queueData.put("userId", userId);
